@@ -38,8 +38,7 @@ javac -version
 The screenshots below are stored in the project's `screenshots/` folder. Keep the image files and this README in their existing relative locations so the images display correctly on GitHub.
 
 ### Main Menu
-
-![Main Menu](screenshots/Screenshot%202026-12-02%20183814.png)
+![Save and Exit](screenshots/Screenshot%202026-12-02%20183617.png)
 
 ### Register a Computer
 
@@ -63,7 +62,7 @@ The screenshots below are stored in the project's `screenshots/` folder. Keep th
 
 ### Save and Exit
 
-![Save and Exit](screenshots/Screenshot%202026-12-02%20183617.png)
+![Main Menu](screenshots/Screenshot%202026-12-02%20183814.png)
 
 ## How to Run the Program
 
