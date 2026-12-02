@@ -1,0 +1,63 @@
+classDiagram
+    class Main {
+      +main(String[] args) void
+    }
+    class LabApplication {
+      -ComputerRepository computers
+      -UserRepository users
+      -LabService service
+      +run() void
+    }
+    class LabService {
+      -ComputerRepository computers
+      -UserRepository users
+      +registerComputer() boolean
+      +registerUser() boolean
+      +assignComputer() String
+      +releaseComputer() String
+      +reportMaintenance() String
+      +completeMaintenance() String
+    }
+    class LabUser {
+      <<abstract>>
+      -String id
+      -String name
+      +getRole()* String
+    }
+    class Student
+    class Instructor
+    class Computer {
+      -String id
+      -String description
+      -ComputerStatus status
+      -String assignedUserId
+      +assignTo() boolean
+      +release() boolean
+      +reportMaintenance() boolean
+      +completeMaintenance() boolean
+    }
+    class Repository~T~ {
+      <<interface>>
+      +findAll() List~T~
+      +load() void
+      +save() void
+    }
+    class ComputerRepository
+    class UserRepository
+    class ComputerStatus {
+      <<enumeration>>
+      AVAILABLE
+      IN_USE
+      MAINTENANCE
+    }
+    LabUser <|-- Student
+    LabUser <|-- Instructor
+    Repository~T~ <|.. ComputerRepository
+    Repository~T~ <|.. UserRepository
+    LabApplication --> LabService
+    LabService --> ComputerRepository
+    LabService --> UserRepository
+    ComputerRepository o-- Computer
+    UserRepository o-- LabUser
+    Computer --> ComputerStatus
+    Main --> LabApplication

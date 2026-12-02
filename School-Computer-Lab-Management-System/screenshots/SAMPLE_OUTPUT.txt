@@ -1,0 +1,36 @@
+SAMPLE CONSOLE OUTPUT (illustrative)
+
+==================================================
+       SCHOOL COMPUTER LAB MANAGEMENT SYSTEM
+==================================================
+Track computers, users, assignments, and maintenance.
+
+-------------------- MAIN MENU --------------------
+1. Register a computer
+2. Register a student/instructor
+3. View all computers
+4. View all users
+5. Assign a computer
+6. Release a computer
+7. Report a computer for maintenance
+8. Complete maintenance
+9. View laboratory summary
+0. Save and exit
+---------------------------------------------------
+Select an option: 1
+Computer ID (e.g. PC-01): PC-01
+Computer description: Intel Core i5 Desktop
+SUCCESS: Computer PC-01 was registered.
+
+Select an option: 2
+User ID: 2026-001
+Full name: Juan Dela Cruz
+Role (STUDENT/INSTRUCTOR): STUDENT
+SUCCESS: User 2026-001 was registered.
+
+Select an option: 5
+Computer ID: PC-01
+User ID: 2026-001
+SUCCESS: Computer assigned to user 2026-001.
+
+NOTE: This is illustrative output. Run the program and capture your own screenshots.
