@@ -1,113 +1,176 @@
 # School Computer Laboratory Management System
 
-A modular, console-based Java application for managing school computer-laboratory equipment and registered users. Staff can register computers, register students and instructors, assign and release computers, record maintenance, and view a laboratory summary. Records are stored in text files.
+A modular, console-based **Java application** developed for the **Object-Oriented Programming (OOP)** subject. The system helps manage school computer-laboratory equipment and registered users. It allows laboratory staff to register computers, register students and instructors, assign and release computers, record maintenance issues, complete maintenance, and view a laboratory summary.
+
+Computer and user records are stored in text files so they can be loaded again when the application is run.
+
+## Project Overview
+
+The School Computer Laboratory Management System provides a simple menu-driven way to keep track of laboratory computers and their usage status. It helps organize computer records and user information while demonstrating key Object-Oriented Programming concepts in Java.
 
 ## Features
-- Register and list laboratory computers.
+
+- Register and view laboratory computers.
 - Register students and instructors.
-- Assign only available computers to registered users.
-- Release computers after use.
+- Assign an available computer to a registered user.
+- Release a computer after use.
 - Report a computer for maintenance and record the issue.
-- Mark a computer available after maintenance is completed.
-- View totals for available, in-use, and maintenance computers.
-- Load and save records between runs.
+- Complete maintenance and return a computer to available status.
+- View a summary of available, in-use, and maintenance computers.
+- Load and save computer and user records between program runs.
 
-## Requirements
-- JDK 11 or later
-- Visual Studio Code with Extension Pack for Java (optional, for VS Code users)
+## Technologies and Requirements
 
-Check Java:
+- **Programming Language:** Java
+- **JDK:** Java Development Kit (JDK) 11 or later
+- **Storage:** Text files
+- **Optional IDE:** Visual Studio Code with the Extension Pack for Java
+
+Check that Java and the Java compiler are installed:
+
 ```bash
 java -version
 javac -version
 ```
 
-## Run the program
+## Screenshots
 
-### VS Code
-1. Extract the project ZIP.
-2. In VS Code choose **File > Open Folder** and open the `School-Computer-Lab-Management-System` folder.
-3. Open `src/Main.java`.
-4. Click **Run** above `main`, or open the integrated terminal at the project root and use the manual commands below.
+The screenshots below are stored in the project's `screenshots/` folder. Keep the image files and this README in their existing relative locations so the images display correctly on GitHub.
 
-### Windows
-Double-click `run.bat`, or run it from a terminal:
+### Main Menu
+![Save and Exit](screenshots/Screenshot%202026-12-02%20183617.png)
+
+### Register a Computer
+
+![Register Computer](screenshots/Screenshot%202026-12-02%20182812.png)
+
+### Register a Student or Instructor
+
+![Register User](screenshots/Screenshot%202026-12-02%20182915.png)
+
+### Assign a Computer
+
+![Assign Computer](screenshots/Screenshot%202026-12-02%20183455.png)
+
+### Release a Computer
+
+![Release Computer](screenshots/Screenshot%202026-12-02%20183534.png)
+
+### Report a Computer for Maintenance
+
+![Report Maintenance](screenshots/Screenshot%202026-12-02%20183727.png)
+
+### Save and Exit
+
+![Main Menu](screenshots/Screenshot%202026-12-02%20183814.png)
+
+## How to Run the Program
+
+### Option 1: Windows
+
+1. Download or clone the repository.
+2. Extract the project ZIP file if you downloaded it as a ZIP.
+3. Open the `School-Computer-Lab-Management-System` folder.
+4. Double-click `run.bat`.
+
+You can also run the script from a terminal opened in the project folder:
+
 ```bat
 run.bat
 ```
 
-### macOS / Linux
+### Option 2: macOS or Linux
+
+Open a terminal in the project folder and run:
+
 ```bash
 chmod +x run.sh
 ./run.sh
 ```
 
-### Compile and run manually
-Run these commands from the project root:
+### Option 3: Compile and Run Manually
+
+Run these commands from the project root directory:
+
 ```bash
 javac -d out src/*.java
 java -cp out Main
 ```
-Run from the project root because the application reads and writes files in `data/`.
 
-## How to use
-1. Choose an option from the menu.
-2. Register computers with unique IDs such as `PC-01`.
-3. Register users with unique IDs and role `STUDENT` or `INSTRUCTOR`.
-4. Assign an available computer using its computer ID and a registered user ID.
-5. Release a computer when the user has finished.
-6. Record a maintenance issue for an available computer. Complete maintenance to return it to the available list.
-7. Choose `0` to save and exit.
+Run the application from the project root so it can access the `data/` directory.
 
-## OOP concepts demonstrated
-| Concept | Implementation |
+## How to Use the System
+
+1. Run the application using one of the methods above.
+2. Select an option from the main menu.
+3. Register computers using unique computer IDs, such as `PC-01`.
+4. Register users with unique IDs and select the appropriate role: `STUDENT` or `INSTRUCTOR`.
+5. Assign an available computer using its computer ID and a registered user ID.
+6. Release the computer when the user has finished using it.
+7. Report a computer for maintenance when an issue occurs.
+8. Complete maintenance when the computer is ready to be used again.
+9. View the laboratory summary to check computer statuses.
+10. Select `0` to save the records and exit the application.
+
+## Object-Oriented Programming Concepts
+
+| OOP Concept | How It Is Used |
 |---|---|
-| Encapsulation | `Computer` and `LabUser` keep fields private and expose controlled methods. |
-| Abstraction | `LabUser` is abstract and defines the common user contract; `Repository<T>` defines repository operations. |
+| Encapsulation | `Computer` and `LabUser` keep their fields private and provide methods for controlled access and updates. |
+| Abstraction | `LabUser` is an abstract base class, and `Repository<T>` defines common repository operations. |
 | Inheritance | `Student` and `Instructor` extend `LabUser`. |
-| Polymorphism | `UserRepository` and `LabService` work with `LabUser` references for both user types. |
-| Interface | `ComputerRepository` and `UserRepository` implement `Repository<T>`. |
-| Enum | `ComputerStatus` limits a computer to valid states. |
-| Collections | `ArrayList` stores computer and user records. |
-| File handling | Java NIO (`Path`, `Files`) loads and saves records. |
-| Exception handling | File errors and malformed records are handled without abruptly stopping the application. |
+| Polymorphism | The application and user repository use `LabUser` references to work with both student and instructor objects. |
+| Interfaces | `ComputerRepository` and `UserRepository` implement the generic `Repository<T>` interface. |
 
-## Class responsibilities
+The project also uses enums, collections, file handling, and exception handling.
+
+## Class Responsibilities
+
 | Class | Responsibility |
 |---|---|
-| `Main` | Application entry point. |
-| `LabApplication` | Console menu, input, and display. |
-| `LabService` | Applies laboratory rules and coordinates repositories. |
+| `Main` | Entry point of the application. |
+| `LabApplication` | Handles the console menu, user input, and output. |
+| `LabService` | Applies laboratory rules and coordinates repository operations. |
+| `LabManager` | Provides laboratory management functionality. |
 | `LabUser` | Abstract base class for registered users. |
-| `Student` | Student user type. |
-| `Instructor` | Instructor user type. |
-| `Computer` | Computer details, status, assignment, and maintenance state. |
-| `ComputerStatus` | Valid computer states. |
-| `Repository<T>` | Generic persistence contract. |
-| `ComputerRepository` | Loads, saves, and finds computers. |
-| `UserRepository` | Loads, saves, and finds users. |
+| `Student` | Represents a student user. |
+| `Instructor` | Represents an instructor user. |
+| `Computer` | Represents a computer and its assignment and maintenance state. |
+| `ComputerStatus` | Defines the valid computer statuses. |
+| `Repository<T>` | Defines the generic repository contract. |
+| `ComputerRepository` | Manages computer records. |
+| `UserRepository` | Manages user records. |
 
-## Project structure
+## Project Structure
+
 ```text
 School-Computer-Lab-Management-System/
 ├── data/
-│   ├── computers.txt       # created automatically when records are saved
-│   └── users.txt           # created automatically when records are saved
+│   ├── computers.txt
+│   └── users.txt
 ├── docs/
 │   └── UML-Diagram.mmd
 ├── screenshots/
-│   └── SAMPLE_OUTPUT.txt
+│   ├── SAMPLE_OUTPUT.txt
+│   ├── Screenshot 2026-12-02 182812.png
+│   ├── Screenshot 2026-12-02 182915.png
+│   ├── Screenshot 2026-12-02 183455.png
+│   ├── Screenshot 2026-12-02 183534.png
+│   ├── Screenshot 2026-12-02 183617.png
+│   ├── Screenshot 2026-12-02 183727.png
+│   └── Screenshot 2026-12-02 183814.png
 ├── src/
 │   ├── Main.java
 │   ├── LabApplication.java
+│   ├── Computer.java
+│   ├── ComputerRepository.java
+│   ├── ComputerStatus.java
+│   ├── Instructor.java
+│   ├── LabManager.java
 │   ├── LabService.java
 │   ├── LabUser.java
-│   ├── Student.java
-│   ├── Instructor.java
-│   ├── Computer.java
-│   ├── ComputerStatus.java
 │   ├── Repository.java
-│   ├── ComputerRepository.java
+│   ├── Student.java
 │   └── UserRepository.java
 ├── .gitignore
 ├── README.md
@@ -115,29 +178,34 @@ School-Computer-Lab-Management-System/
 └── run.sh
 ```
 
-## Data file format
-The application writes UTF-8 text files in `data/`. Computer records use:
-`computerId|description|status|assignedUserId|maintenanceNote`
-User records use:
-`role|userId|name`
-Do not use the `|` character in IDs, names, descriptions, or maintenance notes.
+## Data Storage
 
-## Sample output
-See `screenshots/SAMPLE_OUTPUT.txt` for an example console session. Capture screenshots of your own actual run before submission.
+The application stores data in text files inside the `data/` directory:
 
-## Known limitations
-- Console interface; no graphical user interface.
-- No password/login or role-based access control.
-- File-based storage rather than a database.
-- No date/time history for assignments or maintenance.
-- Intended as an educational prototype, not a production asset-management system.
+- `computers.txt` stores computer records.
+- `users.txt` stores registered user records.
 
-## Future improvements
-- Add administrator authentication and user permissions.
-- Add timestamps and a full assignment/maintenance history.
-- Use SQLite or MySQL for persistent storage.
-- Add search, filtering, and report export.
-- Build a Java Swing or JavaFX interface.
+The application loads saved records when it starts and saves records when the save-and-exit option is selected. Keep the `data/` directory in the project folder.
 
-## Team members and contributors
-Replace this section with your actual team members, roles, and GitHub usernames. Do not submit placeholder names.
+## Developers
+
+- **Ray Kristopher V. Matic**
+- **Ralph Rainer B. Dimaculangan**
+- **Ivan Christopher F. Falcunit**
+- **Justin M. Fondevilla**
+
+## Limitations
+
+- The application uses a console-based interface.
+- Data is stored in text files rather than a database.
+- The project is intended as an educational OOP application, not a production laboratory-management platform.
+
+## Future Improvements
+
+- Add administrator login and access permissions.
+- Record dates and times for computer assignments and maintenance.
+- Integrate a database such as MySQL or SQLite.
+- Add search and filtering features.
+- Create a graphical user interface using Java Swing or JavaFX.
+
+---
