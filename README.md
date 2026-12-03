@@ -33,6 +33,12 @@ java -version
 javac -version
 ```
 
+## UML Class Diagram
+
+The diagram below illustrates the main classes and their relationships in the system.
+
+![UML Class Diagram](diagrams/uml-class-diagram.png)
+
 ## Screenshots
 
 The screenshots below are stored in the project's `screenshots/` folder. Keep the image files and this README in their existing relative locations so the images display correctly on GitHub.
