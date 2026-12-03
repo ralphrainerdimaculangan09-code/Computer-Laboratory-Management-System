@@ -44,6 +44,7 @@ The diagram below illustrates the main classes and their relationships in the sy
 The screenshots below are stored in the project's `screenshots/` folder. Keep the image files and this README in their existing relative locations so the images display correctly on GitHub.
 
 ### Main Menu
+Choose an option from the menu.
 ![Save and Exit](screenshots/Screenshot%202026-12-02%20183617.png)
 
 ### Register a Computer
