@@ -48,26 +48,31 @@ Choose an option from the menu.
 ![Save and Exit](screenshots/Screenshot%202026-12-02%20183617.png)
 
 ### Register a Computer
-
+Register computers with unique IDs such as PC-01.
 ![Register Computer](screenshots/Screenshot%202026-12-02%20182812.png)
 
 ### Register a Student or Instructor
+Register users with unique IDs and role STUDENT or INSTRUCTOR.
 
 ![Register User](screenshots/Screenshot%202026-12-02%20182915.png)
 
 ### Assign a Computer
+Assign an available computer using its computer ID and a registered user ID.
 
 ![Assign Computer](screenshots/Screenshot%202026-12-02%20183455.png)
 
 ### Release a Computer
+Release a computer when the user has finished.
 
 ![Release Computer](screenshots/Screenshot%202026-12-02%20183534.png)
 
 ### Report a Computer for Maintenance
+Record a maintenance issue for an available computer. Complete maintenance to return it to the available list.
 
 ![Report Maintenance](screenshots/Screenshot%202026-12-02%20183727.png)
 
 ### Save and Exit
+Choose 0 to save and exit.
 
 ![Main Menu](screenshots/Screenshot%202026-12-02%20183814.png)
 
