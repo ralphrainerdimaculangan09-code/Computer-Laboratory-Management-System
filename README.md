@@ -37,7 +37,7 @@ javac -version
 
 The diagram below illustrates the main classes and their relationships in the system.
 
-![UML Class Diagram](screenshots/uml-class-diagram.png)
+![UML Class Diagram](screenshots/Computer%20Laboratory%20UML%20Class%20Diagram.png)
 
 ## Screenshots
 
